@@ -1,0 +1,5 @@
+<table>
+<tr><th>{{ sortablelink("name") }}</th><th>{{ sortablelink("detail.phone_number", "Phone") }}</th></tr>
+{% for name in names %}<tr><td>{{ name }}</td></tr>
+{% endfor %}</table>
+<a id="url" href="{{ sortableurl('name', {'direction': 'desc'}) }}">z-a</a>

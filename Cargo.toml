@@ -1,0 +1,47 @@
+[package]
+name = "laravel-column-sortable"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Column sorting for Laravel Rust: allowlisted sortable columns, relation sorting, default sort and sortable table header links"
+repository = "https://github.com/ozkanozcan/laravel-column-sortable-rust"
+documentation = "https://docs.rs/laravel-column-sortable"
+readme = "README.md"
+keywords = ["laravel", "sorting", "sortable", "pagination", "ozsuite"]
+categories = ["web-programming", "database"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"]
+
+[features]
+default = ["laravel", "sqlite", "minijinja"]
+# The Laravel Rust integration: config section, service provider, request extractor and the `Sortable` model trait
+# for the query builder. It needs a database backend on `laravel-rust`: pick one of the three features below, or
+# enable a backend on `laravel-rust` yourself.
+laravel = ["dep:laravel-rust", "dep:serde", "dep:serde_json", "laravel-rust/database"]
+# SQLite backend (on by default).
+sqlite = ["laravel", "laravel-rust/database-sqlite"]
+# PostgreSQL backend: `default-features = false, features = ["laravel", "postgres"]` builds without SQLite.
+postgres = ["laravel", "laravel-rust/database-postgres"]
+# MySQL backend.
+mysql = ["laravel", "laravel-rust/database-mysql"]
+# Adds the `sortablelink()` and `sortableurl()` functions to the framework's MiniJinja views (needs `laravel`).
+minijinja = ["laravel", "laravel-rust/minijinja"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+thiserror = "2"
+
+[dev-dependencies]
+# The tests run against the framework's in-memory SQLite whichever backend the crate is built for.
+laravel-rust = { version = "0.1", default-features = false, features = ["database-sqlite", "minijinja"] }
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "model"
+required-features = ["laravel", "minijinja"]

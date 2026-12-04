@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-04
+
+### Added
+
+- Framework-free core: `SortableSpec` (the `$sortable`, `$sortableAs`, `$sortableRelations` and `{column}Sortable`
+  hooks of the PHP package as data), `RelationSpec` for has-one, belongs-to and morph-one relations, `SortPlan`
+  (join, `order by`, hook), `DefaultSort`, `RequestState`, `SortableLink` (anchor markup and `url()`), `QueryParams`
+  (PHP-style query strings), `SortableOptions` with every key of `config/columnsortable.php`, and the error codes 0, 1
+  and 2 of `ColumnSortableException`.
+- Laravel Rust integration (`laravel` feature): the `columnsortable` config section (`COLUMNSORTABLE_*` variables),
+  `ColumnSortableServiceProvider`, the `Sortable` model trait and `SortableQuery` (`.sortable(&request)`,
+  `.sortable_default(..)`), `SortHook`, relation helpers from model types, `SortableRequest`
+  (`sort_state()`, `query_appends()` for the paginator).
+- `minijinja` feature: the `sortablelink()` and `sortableurl()` view functions and the `web` middleware that feeds them
+  the current request.
+- Database backend features `sqlite` (default), `postgres` and `mysql`.
+- NOTICE with the `kyslik/column-sortable` copyright and license text.
