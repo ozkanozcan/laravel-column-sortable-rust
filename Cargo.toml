@@ -1,6 +1,6 @@
 [package]
 name = "laravel-column-sortable"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.99"
 license = "MIT"
@@ -29,14 +29,14 @@ mysql = ["laravel", "laravel-rust/database-mysql"]
 minijinja = ["laravel", "laravel-rust/minijinja"]
 
 [dependencies]
-laravel-rust = { version = ">=0.1, <0.3", default-features = false, optional = true }
+laravel-rust = { version = ">=0.1, <0.4", default-features = false, optional = true }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }
 thiserror = "2"
 
 [dev-dependencies]
 # The tests run against the framework's in-memory SQLite whichever backend the crate is built for.
-laravel-rust = { version = ">=0.1, <0.3", default-features = false, features = ["database-sqlite", "minijinja"] }
+laravel-rust = { version = ">=0.1, <0.4", default-features = false, features = ["database-sqlite", "minijinja"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 
 [[example]]
